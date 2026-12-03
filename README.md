@@ -1,75 +1,110 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Currently, two official plugins are available:
+# KARM
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Set it once. Get to work.
 
-## React Compiler
+KARM is a lightweight Windows command-line workspace launcher that helps you open your regular work websites with a single command.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Configure your workspace once. Launch it whenever you need.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Features
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **One-command launch:** Open your saved websites using `karm`.
+- **Custom workspace:** Configure your preferred websites with `karm setup`.
+- **Local configuration:** Your settings are stored on your own computer.
+- **No account required:** No login, registration or cloud account.
+- **Lightweight:** A simple CLI utility built with Python.
+- **Windows PATH integration:** Run KARM from PowerShell without navigating to its installation directory.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Installation
+
+Open PowerShell and run:
+
+irm [https://raw.githubusercontent.com/psjdeveloper/karm/refs/heads/main/install.ps1](https://raw.githubusercontent.com/psjdeveloper/karm/refs/heads/main/install.ps1) | iex
+
+The installer will:
+
+1. Download the latest `karm.exe` from GitHub Releases.
+2. Install it in your local Programs directory.
+3. Add KARM to your user PATH.
+4. Make the `karm` command available in the current PowerShell session.
+
+**Requirements:** Windows and PowerShell.
+
+## Usage
+
+### 1. Open your workspace
+
+karm
+
+Launches your configured websites.
+
+### 2. Configure your workspace
+
+karm setup
+
+Set up or update the websites you want KARM to open.
+
+### 3. Open your workspace explicitly
+
+karm open
+
+Launches your saved workspace.
+
+## Configuration
+
+KARM stores its configuration locally at:
+```
+%APPDATA%\KARM\config.json
 
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Your workspace configuration stays on your computer.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Updating KARM
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Run the installation command again to download and install the latest release.
 
-```
+## Uninstallation
+
+1. Remove the KARM installation directory:
+
+Remove-Item "$env:LOCALAPPDATA\Programs\KARM" -Recurse -Force
+
+2. Remove the KARM installation directory from your user PATH.
+3. Optionally remove your configuration folder:
+
+Remove-Item "$env:APPDATA\KARM" -Recurse -Force
+
+## Technology
+
+- Python
+- PowerShell installer
+- PyInstaller
+
+## Project
+
+**Repository:** [https://github.com/psjdeveloper/karm](https://github.com/psjdeveloper/karm)
+
+
+
+**Latest Release:** [https://github.com/psjdeveloper/karm/releases/tag/v1.0.0](https://github.com/psjdeveloper/karm/releases/tag/v1.0.0)
+
+## Contributing
+
+Suggestions, bug reports and contributions are welcome.
+
+
+
+Feel free to open an issue or submit a pull request.
+
+## Author
+
+**Prasoon**
+
+---
+
+*KARM — Set it once. Get to work.*
